@@ -94,6 +94,16 @@ export function SiteFooter() {
           <p>{AFFILIATE_DISCLOSURE}</p>
           <p>{EDUCATION_NOTICE}</p>
           <p>
+            Contact:{' '}
+            <a
+              href="mailto:chialenangoh@gmail.com"
+              className="underline transition-colors hover:text-foreground"
+            >
+              chialenangoh@gmail.com
+            </a>{' '}
+            — for questions, corrections, and account-deletion requests.
+          </p>
+          <p>
             Nkap compares published rates and fees; it does not send money and
             is not a bank or money transmitter. Provider names and trademarks
             belong to their owners; listing a service is a comparison, not an

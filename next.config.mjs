@@ -3,6 +3,17 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async rewrites() {
+    return [
+      {
+        // Browsers and search engines request /favicon.ico directly even
+        // though the declared icons live at /icon.png — serve the app icon
+        // there instead of a 404.
+        source: '/favicon.ico',
+        destination: '/icon.png',
+      },
+    ]
+  },
   async headers() {
     return [
       {

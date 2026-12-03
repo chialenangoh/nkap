@@ -510,7 +510,14 @@ export function unavailableIn(
   return out
 }
 
-/** The most recent date any figure on a corridor was verified (null if none). */
+/**
+ * The earliest date among a corridor's verified figures (null if none).
+ * Page-level "rates last checked" lines use this date so the claim holds
+ * for EVERY verified figure on the page — including a provider whose last
+ * successful re-check is older than the rest (e.g. Wise Ghana, whose
+ * 2026-12-03 re-check failed and which keeps its 2026-11-30 figures).
+ * Each row still shows its own checked date beside the figure.
+ */
 export function lastVerifiedDate(corridor: Corridor): string | null {
   const dates = PROVIDERS.map((p) => p.quotes[corridor.slug])
     .filter((q): q is RateQuote => isRateQuote(q) && q.status === 'verified')
@@ -519,7 +526,7 @@ export function lastVerifiedDate(corridor: Corridor): string | null {
   if (corridor.midMarketCheckedDate && corridor.midMarketStatus === 'verified') {
     dates.push(corridor.midMarketCheckedDate)
   }
-  return dates.length ? dates.sort().at(-1)! : null
+  return dates.length ? dates.sort().at(0)! : null
 }
 
 export function corridorHasSeeds(corridor: Corridor): boolean {
