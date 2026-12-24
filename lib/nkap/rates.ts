@@ -154,6 +154,20 @@
  *   corridors cannot be confirmed as standard against its generic first-transfer
  *   promotion, so WorldRemit stays seed. Sendwave Cameroon still shows only an
  *   intro rate (600.199), so it stays seed.
+ * - LIVE RE-VERIFICATION 2026-12-24: every corridor's mid-market reference and
+ *   every Remitly, Wise, Xe and Sendwave quote was re-checked live on the
+ *   provider's own pages and updated with checkedDate 2026-12-24, EXCEPT Wise
+ *   Cameroon: Wise's send-money-to-Cameroon page showed Cameroon as currently
+ *   unavailable / waitlist with no calculator and its compare page returned no
+ *   XAF quote, so that entry keeps its verified 2026-12-21 figures and date
+ *   (first failed re-check; not carried forward as a Dec 24 figure).
+ *   Western Union Cameroon/Kenya standard figures updated (Cameroon rate
+ *   605.3665, fee $1.99; Kenya standard rate 128.0894, fee $3.99); Western
+ *   Union Nigeria/Ghana still show no standard fee, so they stay seed.
+ *   WorldRemit's Nigeria quote is still explicitly a first-transfer rate and
+ *   its other corridors cannot be confirmed as standard against its generic
+ *   first-transfer promotion, so WorldRemit stays seed. Sendwave Cameroon
+ *   still shows only an intro rate (602.241), so it stays seed.
  * - STILL SEED after the 2026-11-13 pass: Western Union and WorldRemit on all
  *   corridors and Sendwave everywhere (their public pages render rates only
  *   via JavaScript calculators that return no figures, or expose only
@@ -243,10 +257,10 @@ export const CORRIDORS: Corridor[] = [
     currencyCode: 'XAF',
     currencyName: 'Central African CFA francs',
     flag: '🇨🇲',
-    // Xe currency converter, live 2026-12-21: 1 USD = 612.533 XAF.
-    midMarketRate: 612.533,
+    // Xe currency converter, live 2026-12-24: 1 USD = 612.565 XAF.
+    midMarketRate: 612.565,
     midMarketStatus: 'verified',
-    midMarketCheckedDate: '2026-12-21',
+    midMarketCheckedDate: '2026-12-24',
     payoutNotes:
       'Most families receive on MTN Mobile Money or Orange Money, with bank deposit and cash pickup also widely available.',
     localContext:
@@ -258,11 +272,11 @@ export const CORRIDORS: Corridor[] = [
     currencyCode: 'NGN',
     currencyName: 'Nigerian naira',
     flag: '🇳🇬',
-    // Wise currency converter, live 2026-12-21: 1 USD = 1,484.48 NGN.
+    // Wise currency converter, live 2026-12-24: 1 USD = 1,456.18 NGN.
     // (Xe's converter tracks ~4% below this for NGN — see header note.)
-    midMarketRate: 1484.48,
+    midMarketRate: 1456.18,
     midMarketStatus: 'verified',
-    midMarketCheckedDate: '2026-12-21',
+    midMarketCheckedDate: '2026-12-24',
     payoutNotes:
       'Bank transfer is the standard payout in Nigeria, with cash pickup available at agent locations in most cities.',
     localContext:
@@ -274,10 +288,10 @@ export const CORRIDORS: Corridor[] = [
     currencyCode: 'GHS',
     currencyName: 'Ghanaian cedis',
     flag: '🇬🇭',
-    // Xe currency converter, live 2026-12-21: 1 USD = 11.974 GHS.
-    midMarketRate: 11.974,
+    // Xe currency converter, live 2026-12-24: 1 USD = 12.009 GHS.
+    midMarketRate: 12.009,
     midMarketStatus: 'verified',
-    midMarketCheckedDate: '2026-12-21',
+    midMarketCheckedDate: '2026-12-24',
     payoutNotes:
       'MTN Mobile Money is the everyday payout rail in Ghana, alongside bank deposit and cash pickup.',
     localContext:
@@ -289,10 +303,10 @@ export const CORRIDORS: Corridor[] = [
     currencyCode: 'KES',
     currencyName: 'Kenyan shillings',
     flag: '🇰🇪',
-    // Xe currency converter, live 2026-12-21: 1 USD = 130.349 KES.
-    midMarketRate: 130.349,
+    // Xe currency converter, live 2026-12-24: 1 USD = 130.01 KES.
+    midMarketRate: 130.01,
     midMarketStatus: 'verified',
-    midMarketCheckedDate: '2026-12-21',
+    midMarketCheckedDate: '2026-12-24',
     payoutNotes:
       'M-PESA is the default payout in Kenya — fast, everywhere, and usually the cheapest rail to receive on.',
     localContext:
@@ -314,6 +328,7 @@ const DEC10_SOURCE = 'Live re-verification 2026-12-10 from the provider’s own 
 const DEC14_SOURCE = 'Live re-verification 2026-12-14 from the provider’s own page'
 const DEC17_SOURCE = 'Live re-verification 2026-12-17 from the provider’s own page'
 const DEC21_SOURCE = 'Live re-verification 2026-12-21 from the provider’s own page'
+const DEC24_SOURCE = 'Live re-verification 2026-12-24 from the provider’s own page'
 const SEED_SOURCE = 'Seed estimate — pending re-verification on the provider’s own page'
 
 export const PROVIDERS: Provider[] = [
@@ -332,50 +347,50 @@ export const PROVIDERS: Provider[] = [
       cameroon: {
         feeUsd: 0,
         feePct: 0,
-        ratePerUsd: 600.02,
-        promoRatePerUsd: 612.17,
+        ratePerUsd: 600.73,
+        promoRatePerUsd: 612.89,
         promoAppliesToFirstUsd: 500,
         promoNote:
-          'Welcome rate 612.17 XAF per $1 — new customers only, first $500 only. Standard rate shown in the ranking.',
+          'Welcome rate 612.89 XAF per $1 — new customers only, first $500 only. Standard rate shown in the ranking.',
         status: 'verified',
-        checkedDate: '2026-12-21',
-        source: DEC21_SOURCE,
-        note: 'Remitly’s own Cameroon pricing page (live 2026-12-21, remitly.com/us/en/cameroon/pricing) confirms zero fees on USD→XAF, the 612.17 welcome rate on the first $500 and the 600.02 standard rate on the rest ($1,000 send → 606,095 XAF).',
+        checkedDate: '2026-12-24',
+        source: DEC24_SOURCE,
+        note: 'Remitly’s own Cameroon pricing page (live 2026-12-24, remitly.com/us/en/cameroon/pricing) confirms zero fees on USD→XAF, the 612.89 welcome rate on the first $500 and the 600.73 standard rate on the rest ($1,000 send → 606,810 XAF).',
       },
       nigeria: {
         feeUsd: 0,
         feePct: 0,
-        ratePerUsd: 1465.84,
-        promoRatePerUsd: 1519.73,
+        ratePerUsd: 1443.13,
+        promoRatePerUsd: 1496.19,
         promoAppliesToFirstUsd: 500,
         promoNote:
-          'Welcome rate 1,519.73 NGN per $1 — new customers only, first $500 only. Standard rate shown in the ranking.',
+          'Welcome rate 1,496.19 NGN per $1 — new customers only, first $500 only. Standard rate shown in the ranking.',
         status: 'verified',
-        checkedDate: '2026-12-21',
-        source: DEC21_SOURCE,
-        note: 'Remitly’s own USD→NGN converter page (live 2026-12-21, remitly.com/us/en/currency-converter/usd-to-ngn-rate): calculator at $1,000 uses welcome 1,519.73 NGN per $1 on the first $500 and standard 1,465.84 on the rest ($1,000 → 1,492,785 NGN), zero fees in the calculator (fee table: Economy $0, Express $3.99). The $1,000 calculator figures are the ones recorded, per the standing convention.',
+        checkedDate: '2026-12-24',
+        source: DEC24_SOURCE,
+        note: 'Remitly’s own USD→NGN converter page (live 2026-12-24, remitly.com/us/en/currency-converter/usd-to-ngn-rate): calculator at $1,000 uses welcome 1,496.19 NGN per $1 on the first $500 and standard 1,443.13 on the rest ($1,000 → 1,469,660 NGN), zero fees in the calculator (fee table: Economy $0, Express $3.99). The $1,000 calculator figures are the ones recorded, per the standing convention.',
       },
       ghana: {
         feeUsd: 0,
         feePct: 0,
-        ratePerUsd: 11.8123,
+        ratePerUsd: 11.832,
         status: 'verified',
-        checkedDate: '2026-12-21',
-        source: DEC21_SOURCE,
-        note: '“Everyday rate” 11.8123 GHS per $1 with zero fees, from Remitly’s own USD→GHS converter page (live 2026-12-21, remitly.com/us/en/currency-converter/usd-to-ghs-rate; $1,000 send → 11,812.30 GHS). Ghana shows a single everyday rate rather than a welcome/standard split, so no promo rate is shown. The calculator also showed a −$15.00 discount (total to pay $985.00 on a $1,000 send); the rate and fee recorded are the everyday figures.',
+        checkedDate: '2026-12-24',
+        source: DEC24_SOURCE,
+        note: '“Everyday rate” 11.8320 GHS per $1 with zero fees, from Remitly’s own USD→GHS converter page (live 2026-12-24, remitly.com/us/en/currency-converter/usd-to-ghs-rate; $1,000 send → 11,832.00 GHS). Ghana shows a single everyday rate rather than a welcome/standard split, so no promo rate is shown. The calculator also showed a −$15.00 discount (total to pay $985.00 on a $1,000 send); the rate and fee recorded are the everyday figures.',
       },
       kenya: {
         feeUsd: 0,
         feePct: 0,
-        ratePerUsd: 128.42,
-        promoRatePerUsd: 132.59,
+        ratePerUsd: 128.09,
+        promoRatePerUsd: 132.25,
         promoAppliesToFirstUsd: 500,
         promoNote:
-          'Welcome rate 132.59 KES per $1 — new customers only, first $500 only. Standard rate shown in the ranking.',
+          'Welcome rate 132.25 KES per $1 — new customers only, first $500 only. Standard rate shown in the ranking.',
         status: 'verified',
-        checkedDate: '2026-12-21',
-        source: DEC21_SOURCE,
-        note: 'Remitly’s own USD→KES converter page (live 2026-12-21, remitly.com/us/en/currency-converter/usd-to-kes-rate): calculator at $1,000 uses welcome 132.59 KES per $1 on the first $500 and standard 128.42 on the rest ($1,000 → 130,505 KES), zero fees.',
+        checkedDate: '2026-12-24',
+        source: DEC24_SOURCE,
+        note: 'Remitly’s own USD→KES converter page (live 2026-12-24, remitly.com/us/en/currency-converter/usd-to-kes-rate): calculator at $1,000 uses welcome 132.25 KES per $1 on the first $500 and standard 128.09 on the rest ($1,000 → 130,170 KES), zero fees.',
       },
     },
   },
@@ -398,29 +413,29 @@ export const PROVIDERS: Provider[] = [
       nigeria: {
         feeUsd: 1.8,
         feePct: 0.0052,
-        ratePerUsd: 1484.6,
+        ratePerUsd: 1456.43,
         status: 'verified',
-        checkedDate: '2026-12-21',
-        source: DEC21_SOURCE,
-        note: 'Wise’s own compare page (live 2026-12-21, wise.com/us/compare/?sendAmount=500&sourceCurrency=USD&targetCurrency=NGN): $500 send → rate 1,484.60, total fees $4.40, recipient gets 735,767.76 NGN; $1,000 send → total fees $7.78, recipient gets 1,473,049.81 NGN. Fee modeled as $1.80 + 0.52%, which reproduces the $500 fee exactly but not the $1,000 fee ($7.00 modelled vs $7.78 shown) — the $500-based model is retained per the standing convention. Wise’s converter mid-market this run was 1,484.48. Wise deducts its fee from the amount sent before converting, so Wise’s own page shows the smaller recipient figures quoted above; Nkap’s table instead converts the full amount you enter and counts the fee in the Total cost column — one convention for every provider, so all services compare on an equal basis. That is why the table’s Wise figure is higher than the one on Wise’s page.',
+        checkedDate: '2026-12-24',
+        source: DEC24_SOURCE,
+        note: 'Wise’s own compare page (live 2026-12-24, wise.com/us/compare/?sendAmount=500&sourceCurrency=USD&targetCurrency=NGN): $500 send → rate 1,456.43, total fees $4.40, recipient gets 721,806.71 NGN; $1,000 send → total fees $7.78, recipient gets 1,445,098.97 NGN. Fee modeled as $1.80 + 0.52%, which reproduces the $500 fee exactly but not the $1,000 fee ($7.00 modelled vs $7.78 shown) — the $500-based model is retained per the standing convention. Wise’s converter mid-market this run was 1,456.18. Wise deducts its fee from the amount sent before converting, so Wise’s own page shows the smaller recipient figures quoted above; Nkap’s table instead converts the full amount you enter and counts the fee in the Total cost column — one convention for every provider, so all services compare on an equal basis. That is why the table’s Wise figure is higher than the one on Wise’s page.',
       },
       ghana: {
         feeUsd: 2.81,
         feePct: 0.01048,
-        ratePerUsd: 11.9875,
+        ratePerUsd: 11.9625,
         status: 'verified',
-        checkedDate: '2026-12-21',
-        source: DEC21_SOURCE,
-        note: 'Wise’s own send-money-to-Ghana page (live 2026-12-21, wise.com/us/send-money/send-money-to-ghana): $1,000 send → rate 11.9875, total fees $13.29, recipient gets 11,828.19 GHS; $500 send → total fees $8.05, recipient gets 5,897.25 GHS. Fee modeled as $2.81 + 1.048%, which reproduces both fee points exactly. Wise deducts its fee from the amount sent before converting, so Wise’s own page shows the smaller recipient figures quoted above; Nkap’s table instead converts the full amount you enter and counts the fee in the Total cost column — one convention for every provider, so all services compare on an equal basis. That is why the table’s Wise figure is higher than the one on Wise’s page.',
+        checkedDate: '2026-12-24',
+        source: DEC24_SOURCE,
+        note: 'Wise’s own send-money-to-Ghana page (live 2026-12-24, wise.com/us/send-money/send-money-to-ghana): $1,000 send → rate 11.9625, total fees $13.29, recipient gets 11,803.52 GHS; $500 send → total fees $8.05, recipient gets 5,884.95 GHS. Fee modeled as $2.81 + 1.048%, which reproduces both fee points exactly. Wise deducts its fee from the amount sent before converting, so Wise’s own page shows the smaller recipient figures quoted above; Nkap’s table instead converts the full amount you enter and counts the fee in the Total cost column — one convention for every provider, so all services compare on an equal basis. That is why the table’s Wise figure is higher than the one on Wise’s page.',
       },
       kenya: {
         feeUsd: 2.53,
         feePct: 0.01088,
-        ratePerUsd: 130.35,
+        ratePerUsd: 130.1,
         status: 'verified',
-        checkedDate: '2026-12-21',
-        source: DEC21_SOURCE,
-        note: 'Wise’s own send-money-to-Kenya page (live 2026-12-21, wise.com/us/send-money/send-money-to-kenya): $1,000 send → rate 130.350, total fees $13.41, recipient gets 128,602 KES; $500 send → total fees $7.97, recipient gets 64,136 KES. Fee modeled as $2.53 + 1.088%, which reproduces both fee points exactly (the previous flat 1.341% model only held at $1,000). Wise deducts its fee from the amount sent before converting, so Wise’s own page shows the smaller recipient figures quoted above; Nkap’s table instead converts the full amount you enter and counts the fee in the Total cost column — one convention for every provider, so all services compare on an equal basis. That is why the table’s Wise figure is higher than the one on Wise’s page.',
+        checkedDate: '2026-12-24',
+        source: DEC24_SOURCE,
+        note: 'Wise’s own send-money-to-Kenya page (live 2026-12-24, wise.com/us/send-money/send-money-to-kenya): $1,000 send → rate 130.100, total fees $13.41, recipient gets 128,355 KES; $500 send → total fees $7.97, recipient gets 64,013 KES. Fee modeled as $2.53 + 1.088%, which reproduces both fee points exactly (the previous flat 1.341% model only held at $1,000). Wise deducts its fee from the amount sent before converting, so Wise’s own page shows the smaller recipient figures quoted above; Nkap’s table instead converts the full amount you enter and counts the fee in the Total cost column — one convention for every provider, so all services compare on an equal basis. That is why the table’s Wise figure is higher than the one on Wise’s page.',
       },
     },
   },
@@ -434,38 +449,38 @@ export const PROVIDERS: Provider[] = [
       cameroon: {
         feeUsd: 0,
         feePct: 0,
-        ratePerUsd: 608.2579,
+        ratePerUsd: 609.2245,
         status: 'verified',
-        checkedDate: '2026-12-21',
-        source: DEC21_SOURCE,
-        note: 'Quoted on a $1,000 transfer by bank transfer (Direct Debit / ACH): recipient gets 608,258 XAF, $0.00 additional fee (Xe’s own send-money calculator, live 2026-12-21; a $500 send showed a $4.00 fee).',
+        checkedDate: '2026-12-24',
+        source: DEC24_SOURCE,
+        note: 'Quoted on a $1,000 transfer by bank transfer (Direct Debit / ACH): recipient gets 609,225 XAF, $0.00 additional fee (Xe’s own send-money calculator, live 2026-12-24; a $500 send showed a $4.00 fee).',
       },
       nigeria: {
         feeUsd: 0,
         feePct: 0,
-        ratePerUsd: 1469.62,
+        ratePerUsd: 1440.07,
         status: 'verified',
-        checkedDate: '2026-12-21',
-        source: DEC21_SOURCE,
-        note: 'Quoted on a $1,000 transfer by bank transfer (Direct Debit / ACH): recipient gets 1,469,620 NGN, $0.00 additional fee (Xe’s own send-money calculator, live 2026-12-21).',
+        checkedDate: '2026-12-24',
+        source: DEC24_SOURCE,
+        note: 'Quoted on a $1,000 transfer by bank transfer (Direct Debit / ACH): recipient gets 1,440,070 NGN, $0.00 additional fee (Xe’s own send-money calculator, live 2026-12-24; a $500 send also showed no fee this run).',
       },
       ghana: {
         feeUsd: 0,
         feePct: 0,
-        ratePerUsd: 11.9397,
+        ratePerUsd: 11.91,
         status: 'verified',
-        checkedDate: '2026-12-21',
-        source: DEC21_SOURCE,
-        note: 'Quoted on a $1,000 transfer by bank transfer (Direct Debit / ACH): recipient gets 11,939.70 GHS, $0.00 additional fee (Xe’s own send-money calculator, live 2026-12-21; a $500 send showed a $4.00 fee).',
+        checkedDate: '2026-12-24',
+        source: DEC24_SOURCE,
+        note: 'Quoted on a $1,000 transfer by bank transfer (Direct Debit / ACH): recipient gets 11,910.00 GHS, $0.00 additional fee (Xe’s own send-money calculator, live 2026-12-24; a $500 send showed a $4.00 fee).',
       },
       kenya: {
         feeUsd: 0,
         feePct: 0,
-        ratePerUsd: 127.3301,
+        ratePerUsd: 126.9548,
         status: 'verified',
-        checkedDate: '2026-12-21',
-        source: DEC21_SOURCE,
-        note: 'Quoted on a $1,000 transfer by bank transfer (Direct Debit / ACH): recipient gets 127,330.10 KES, $0.00 additional fee (Xe’s own send-money calculator, live 2026-12-21; a $500 send showed a $4.00 fee).',
+        checkedDate: '2026-12-24',
+        source: DEC24_SOURCE,
+        note: 'Quoted on a $1,000 transfer by bank transfer (Direct Debit / ACH): recipient gets 126,954.80 KES, $0.00 additional fee (Xe’s own send-money calculator, live 2026-12-24; a $500 send showed a $4.00 fee).',
       },
     },
   },
@@ -481,33 +496,33 @@ export const PROVIDERS: Provider[] = [
       // Re-checked 2026-11-13: Sendwave's own converter pages render their
       // rates only via JavaScript (a live fetch returns blanks), and cached
       // copies conflict across crawl dates — stays seed.
-      cameroon: { feeUsd: 0, feePct: 0, ratePerUsd: 576.2, status: 'seed', checkedDate: null, source: SEED_SOURCE, note: 'Re-checked 2026-12-21: Sendwave’s own Cameroon page shows only an intro rate (600.199 XAF at $500) with no standard rate — stays seed; the seed figure is NOT that intro rate.' },
+      cameroon: { feeUsd: 0, feePct: 0, ratePerUsd: 576.2, status: 'seed', checkedDate: null, source: SEED_SOURCE, note: 'Re-checked 2026-12-24: Sendwave’s own Cameroon page shows only an intro rate (602.241 XAF at $500) with no standard rate — stays seed; the seed figure is NOT that intro rate.' },
       nigeria: {
         feeUsd: 0,
         feePct: 0,
-        ratePerUsd: 1483.057,
+        ratePerUsd: 1445.043,
         status: 'verified',
-        checkedDate: '2026-12-21',
-        source: DEC21_SOURCE,
-        note: 'Sendwave’s own Nigeria page (live 2026-12-21, sendwave.com/en-us/countries/nigeria) at a $500 send lists a standard rate of 1,483.057 NGN per $1 distinct from its intro rate (1,501.249), with $0.00 transfer fees. The page’s displayed recipient figure is at the intro rate; the standard rate recorded here is the page’s own standard figure.',
+        checkedDate: '2026-12-24',
+        source: DEC24_SOURCE,
+        note: 'Sendwave’s own Nigeria page (live 2026-12-24, sendwave.com/en-us/countries/nigeria) at a $500 send lists a standard rate of 1,445.043 NGN per $1 distinct from its intro rate (1,463.244), with $0.00 transfer fees. The page’s displayed recipient figure is at the intro rate; the standard rate recorded here is the page’s own standard figure.',
       },
       ghana: {
         feeUsd: 0,
         feePct: 0,
-        ratePerUsd: 11.98,
+        ratePerUsd: 12,
         status: 'verified',
-        checkedDate: '2026-12-21',
-        source: DEC21_SOURCE,
-        note: 'Sendwave’s own Ghana page (live 2026-12-21, sendwave.com/en-us/countries/ghana) at a $500 send quotes 11.98 GHS per $1 (recipient 5,990.00 GHS) with $0.00 transfer fees and no intro-rate line on the page — recorded as its standard rate.',
+        checkedDate: '2026-12-24',
+        source: DEC24_SOURCE,
+        note: 'Sendwave’s own Ghana page (live 2026-12-24, sendwave.com/en-us/countries/ghana) at a $500 send quotes 12.00 GHS per $1 (recipient 6,000.00 GHS) with $0.00 transfer fees and no intro-rate line on the page — recorded as its standard rate.',
       },
       kenya: {
         feeUsd: 0.49,
         feePct: 0,
-        ratePerUsd: 128.749,
+        ratePerUsd: 128.354,
         status: 'verified',
-        checkedDate: '2026-12-21',
-        source: DEC21_SOURCE,
-        note: 'Sendwave’s own Kenya page (live 2026-12-21, sendwave.com/en-us/countries/kenya) at a $500 send lists a standard rate of 128.749 KES per $1 distinct from its intro rate (129.400), with a $0.49 transfer fee as shown at that $500 send. The page’s displayed recipient figure is at the intro rate; the standard rate recorded here is the page’s own standard figure.',
+        checkedDate: '2026-12-24',
+        source: DEC24_SOURCE,
+        note: 'Sendwave’s own Kenya page (live 2026-12-24, sendwave.com/en-us/countries/kenya) at a $500 send lists a standard rate of 128.354 KES per $1 distinct from its intro rate (129.003), with a $0.49 transfer fee as shown at that $500 send. The page’s displayed recipient figure is at the intro rate; the standard rate recorded here is the page’s own standard figure.',
       },
     },
   },
@@ -534,22 +549,22 @@ export const PROVIDERS: Provider[] = [
       cameroon: {
         feeUsd: 1.99,
         feePct: 0,
-        ratePerUsd: 604.1789,
+        ratePerUsd: 605.3665,
         status: 'verified',
-        checkedDate: '2026-12-21',
-        source: DEC21_SOURCE,
-        note: 'Western Union’s own homepage calculator (live 2026-12-21, westernunion.com/us/en/home.html) at a $500 send to Cameroon shows rate 604.1789 XAF per $1 (recipient 302,089.45 XAF) with the standard $1.99 fee struck through to $0.00 under its first-transfer promotion — the standard rate and standard fee recorded here are the page’s own unpromoted figures. Fee may vary by funding method (cash costs more).',
+        checkedDate: '2026-12-24',
+        source: DEC24_SOURCE,
+        note: 'Western Union’s own homepage calculator (live 2026-12-24, westernunion.com/us/en/home.html) at a $500 send to Cameroon shows rate 605.3665 XAF per $1 (recipient 302,683.25 XAF) with the standard $1.99 fee struck through to $0.00 under its first-transfer promotion — the standard rate and standard fee recorded here are the page’s own unpromoted figures. Fee may vary by funding method (cash costs more).',
       },
       nigeria: { feeUsd: 4.99, feePct: 0, ratePerUsd: 1421, status: 'seed', checkedDate: null, source: SEED_SOURCE },
       ghana: { feeUsd: 4.99, feePct: 0, ratePerUsd: 10.56, status: 'seed', checkedDate: null, source: SEED_SOURCE },
       kenya: {
         feeUsd: 3.99,
         feePct: 0,
-        ratePerUsd: 128.4144,
+        ratePerUsd: 128.0894,
         status: 'verified',
-        checkedDate: '2026-12-21',
-        source: DEC21_SOURCE,
-        note: 'Western Union’s own homepage calculator (live 2026-12-21, westernunion.com/us/en/home.html) at a $500 send to Kenya shows a promo rate of 129.7181 KES per $1 with the standard rate 128.4144 struck through, and the standard $3.99 fee struck through to $0.00 under its first-transfer promotion — the standard rate and standard fee recorded here are the page’s own unpromoted figures. Fee may vary by funding method (cash costs more).',
+        checkedDate: '2026-12-24',
+        source: DEC24_SOURCE,
+        note: 'Western Union’s own homepage calculator (live 2026-12-24, westernunion.com/us/en/home.html) at a $500 send to Kenya shows a promo rate of 129.3898 KES per $1 with the standard rate 128.0894 struck through, and the standard $3.99 fee struck through to $0.00 under its first-transfer promotion — the standard rate and standard fee recorded here are the page’s own unpromoted figures. Fee may vary by funding method (cash costs more).',
       },
     },
   },
